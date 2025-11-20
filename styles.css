@@ -1,0 +1,151 @@
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background-color: #151617;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: #ffffff;
+}
+
+.board {
+    width: min(1200px, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.column {
+    background: #1f1f21;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 320px;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.column-header-wait {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #ecb43d;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+}
+
+.column-header-work {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #40ec3d;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+}
+
+.column-header-done {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #3d94ec;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+}
+
+.drop-target {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px;
+    border-radius: 12px;
+    transition: background-color 120ms ease;
+}
+
+.drop-target.is-over {
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+.task-card {
+    background: #2c2c2e;
+    border-radius: 8px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    cursor: grab;
+    font-size: 0.95rem;
+    color: #ffffff;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.task-card:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+}
+
+.task-card.dragging {
+    opacity: 0.2;
+    background: #3d94ec;
+    border-color: #3d94ec;
+}
+
+.actions {
+    width: min(1200px, 100%);
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    border: none;
+    background: #3d94ec;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+    background: #2c74bc;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+

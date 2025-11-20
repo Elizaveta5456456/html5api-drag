@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Задача побогаче</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Доска задач</h1>
+
+  <div class="board">
+    <section class="column" data-column="planning">
+      <div class="column-header-wait">
+        <span>В планах</span>
+      </div>
+      <div class="drop-target">
+        <article class="task-card" draggable="true">задача раз</article>
+        <article class="task-card" draggable="true">двас</article>
+      </div>
+    </section>
+
+    <section class="column" data-column="progress">
+      <div class="column-header-work">
+        <span>В работе</span>
+      </div>
+      <div class="drop-target">
+        <article class="task-card" draggable="true">трис</article>
+      </div>
+    </section>
+
+    <section class="column" data-column="done">
+      <div class="column-header-done">
+        <span>Выполнено</span>
+      </div>
+      <div class="drop-target">
+        <article class="task-card" draggable="true">четырес</article>
+      </div>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button id="addTaskButton" type="button">+ Добавить задачу</button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
